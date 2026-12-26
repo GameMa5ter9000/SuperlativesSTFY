@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>English Practice: Comparatives &amp; Superlatives (A2)</title>
+  <style>
+    :root {
+      --navy: #1F2A44;
+      --navy-light: #2E3D63;
+      --orange: #E07A2F;
+      --orange-soft: #FFF5EC;
+      --bg: #F4F6FA;
+      --card: #FFFFFF;
+      --text: #22262E;
+      --muted: #606B7D;
+      --border: #DCE2EC;
+      --ok-bg: #E8F8EF;
+      --ok-border: #2E9E5B;
+      --ok-text: #1B6B3B;
+      --err-bg: #FDEEEE;
+      --err-border: #D94B4B;
+      --err-text: #9E2626;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+      color: #fff;
+      padding: 28px 20px 24px;
+      border-bottom: 5px solid var(--orange);
+      text-align: center;
+    }
+
+    header h1 {
+      margin: 0 0 6px;
+      font-size: clamp(1.5rem, 3.2vw, 2.2rem);
+      letter-spacing: 0.3px;
+    }
+
+    header p {
+      margin: 0;
+      color: #F6C8A2;
+      font-size: 1rem;
+    }
+
+    .container {
+      max-width: 880px;
+      margin: 24px auto 48px;
+      padding: 0 16px;
+    }
+
+    /* Score & Progress bar */
+    .score-bar {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 2px 8px rgba(31, 42, 68, 0.05);
+    }
+
+    .score-text {
+      font-weight: 700;
+      color: var(--navy);
+      font-size: 1.05rem;
+    }
+
+    .progress-wrap {
+      flex: 1;
+      min-width: 180px;
+      background: #E8EDF5;
+      height: 12px;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--orange), #F29F58);
+      transition: width 0.35s ease;
+    }
+
+    /* Reference Collapsible */
+    details.ref-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--orange);
+      border-radius: 12px;
+      padding: 14px 18px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 8px rgba(31, 42, 68, 0.04);
+    }
+
+    details.ref-box summary {
+      cursor: pointer;
+      font-weight: 700;
+      color: var(--navy);
+      font-size: 1.02rem;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    details.ref-box summary::after {
+      content: "▼";
+      font-size: 0.8rem;
+      color: var(--orange);
+      transition: transform 0.2s;
+    }
+
+    details.ref-box[open] summary::after {
+      transform: rotate(180deg);
+    }
+
+    .ref-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 14px;
+      font-size: 0.92rem;
+    }
+
+    .ref-table th {
+      background: var(--navy);
+      color: #fff;
+      padding: 8px 10px;
+      text-align: left;
+    }
+
+    .ref-table td {
+      border: 1px solid var(--border);
+      padding: 7px 10px;
+    }
+
+    .ref-table tr:nth-child(even) td {
+      background: #F8FAFD;
+    }
+
+    .golden-rules {
+      margin-top: 12px;
+      background: var(--orange-soft);
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-size: 0.92rem;
+    }
+
+    /* Tabs */
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .tab-btn {
+      flex: 1;
+      min-width: 140px;
+      padding: 11px 14px;
+      border: 1.5px solid var(--border);
+      background: var(--card);
+      color: var(--navy);
+      font-weight: 600;
+      font-size: 0.95rem;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .tab-btn:hover {
+      border-color: var(--orange);
+    }
+
+    .tab-btn.active {
+      background: var(--navy);
+      color: #fff;
+      border-color: var(--navy);
+    }
+
+    /* Exercise Cards */
+    .section {
+      display: none;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px 22px;
+      box-shadow: 0 4px 14px rgba(31, 42, 68, 0.06);
+    }
+
+    .section.active {
+      display: block;
+      animation: fadeIn 0.25s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .section h2 {
+      margin: 0 0 6px;
+      color: var(--navy);
+      font-size: 1.3rem;
+    }
+
+    .section-desc {
+      margin: 0 0 18px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .question-item {
+      padding: 13px 14px;
+      border: 1px solid #EAEFF6;
+      border-radius: 10px;
+      margin-bottom: 12px;
+      background: #FCFDFE;
+    }
+
+    .q-line {
+      font-size: 1.03rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .q-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--navy);
+      color: #fff;
+      font-size: 0.82rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .cue {
+      color: var(--orange);
+      font-weight: 600;
+      font-style: italic;
+      font-size: 0.95rem;
+    }
+
+    input.blank-input {
+      border: 2px solid #C5CFE0;
+      border-radius: 7px;
+      padding: 5px 10px;
+      font-size: 0.98rem;
+      font-family: inherit;
+      width: 165px;
+      max-width: 100%;
+      transition: all 0.2s;
+      background: #fff;
+      color: var(--text);
+    }
+
+    input.blank-input:focus {
+      outline: none;
+      border-color: var(--navy);
+      box-shadow: 0 0 0 3px rgba(31, 42, 68, 0.12);
+    }
+
+    input.blank-input.correct {
+      background: var(--ok-bg);
+      border-color: var(--ok-border);
+      color: var(--ok-text);
+      font-weight: 600;
+    }
+
+    input.blank-input.incorrect {
+      background: var(--err-bg);
+      border-color: var(--err-border);
+      color: var(--err-text);
+    }
+
+    .feedback {
+      margin-top: 6px;
+      margin-left: 30px;
+      font-size: 0.88rem;
+      min-height: 18px;
+    }
+
+    .feedback.ok { color: var(--ok-text); font-weight: 600; }
+    .feedback.err { color: var(--err-text); }
+
+    /* Action Buttons */
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    .btn {
+      padding: 10px 18px;
+      border-radius: 9px;
+      border: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: transform 0.1s, opacity 0.2s;
+    }
+
+    .btn:active { transform: scale(0.98); }
+
+    .btn-primary {
+      background: var(--orange);
+      color: #fff;
+    }
+
+    .btn-primary:hover { opacity: 0.92; }
+
+    .btn-secondary {
+      background: var(--navy);
+      color: #fff;
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1.5px solid #B8C4D6;
+      color: var(--navy);
+    }
+
+    .btn-outline:hover { background: #EEF2F8; }
+
+    .section-result {
+      margin-top: 14px;
+      padding: 12px 16px;
+      border-radius: 9px;
+      font-weight: 600;
+      display: none;
+    }
+
+    .section-result.show { display: block; }
+    .section-result.great { background: var(--ok-bg); color: var(--ok-text); border: 1px solid var(--ok-border); }
+    .section-result.keep-going { background: var(--orange-soft); color: #8A4411; border: 1px solid #F0B684; }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      margin-top: 28px;
+    }
+
+    @media (max-width: 600px) {
+      input.blank-input { width: 140px; }
+      .section { padding: 18px 14px; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Comparing Places &amp; Things</h1>
+  <p>Interactive English Practice &middot; Comparatives, Superlatives &amp; Bonus Review (Level A2)</p>
+</header>
+
+<div class="container">
+  <!-- Global Score -->
+  <div class="score-bar">
+    <div class="score-text" id="globalScore">Total Score: 0 / 26</div>
+    <div class="progress-wrap">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+    <button class="btn btn-outline" onclick="resetAll()" style="padding:7px 12px; font-size:0.85rem;">Reset All</button>
+  </div>
+
+  <!-- Collapsible Grammar Reference -->
+  <details class="ref-box">
+    <summary>Quick Grammar Reference (Click to open / close)</summary>
+    <table class="ref-table">
+      <thead>
+        <tr>
+          <th>Rule</th>
+          <th>Adjective</th>
+          <th>Comparative (2 things)</th>
+          <th>Superlative (3+ things)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Short (1 syllable):</strong> + -er / -est</td>
+          <td>long, big, cold</td>
+          <td>longer, bigger, colder</td>
+          <td>the longest, the biggest, the coldest</td>
+        </tr>
+        <tr>
+          <td><strong>Ends in -y:</strong> -ier / -iest</td>
+          <td>dry, happy</td>
+          <td>drier, happier</td>
+          <td>the driest, the happiest</td>
+        </tr>
+        <tr>
+          <td><strong>Long (2+ syllables):</strong> more / most</td>
+          <td>expensive, crowded</td>
+          <td>more expensive, more crowded</td>
+          <td>the most expensive, the most crowded</td>
+        </tr>
+        <tr>
+          <td><strong>Irregular</strong></td>
+          <td>good, bad</td>
+          <td>better, worse</td>
+          <td>the best, the worst</td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="golden-rules">
+      <strong>Golden Rules:</strong> Use <strong>than</strong> with comparatives (<em>colder than</em>) &bull; Always use <strong>the</strong> with superlatives (<em>the largest</em>) &bull; Never mix <em>more + -er</em> (<s>more bigger</s>).
+    </div>
+  </details>
+
+  <!-- Navigation Tabs -->
+  <div class="tabs">
+    <button class="tab-btn active" onclick="openTab('sec1', this)">1. Comparatives (8)</button>
+    <button class="tab-btn" onclick="openTab('sec2', this)">2. Superlatives (8)</button>
+    <button class="tab-btn" onclick="openTab('sec3', this)">3. Mixed Challenge (5)</button>
+    <button class="tab-btn" onclick="openTab('sec4', this)">4. Bonus: Restaurant &amp; How (5)</button>
+  </div>
+
+  <!-- SECTION 1: COMPARATIVES -->
+  <section id="sec1" class="section active">
+    <h2>Part 1: Comparatives (Comparing 2 things)</h2>
+    <p class="section-desc">Type the correct <strong>comparative</strong> form of the adjective in parentheses. (Do not type "than" unless it is missing from the sentence.)</p>
+    <div id="sec1-questions"></div>
+    <div class="actions">
+      <button class="btn btn-primary" onclick="checkSection('sec1')">Check Answers</button>
+      <button class="btn btn-secondary" onclick="showAnswers('sec1')">Show Answers</button>
+      <button class="btn btn-outline" onclick="resetSection('sec1')">Try Again</button>
+    </div>
+    <div class="section-result" id="sec1-result"></div>
+  </section>
+
+  <!-- SECTION 2: SUPERLATIVES -->
+  <section id="sec2" class="section">
+    <h2>Part 2: Superlatives (Comparing 3 or more things)</h2>
+    <p class="section-desc">Type the full <strong>superlative</strong> form, including <strong>the</strong> (for example: <em>the biggest</em>, <em>the most expensive</em>, <em>the best</em>).</p>
+    <div id="sec2-questions"></div>
+    <div class="actions">
+      <button class="btn btn-primary" onclick="checkSection('sec2')">Check Answers</button>
+      <button class="btn btn-secondary" onclick="showAnswers('sec2')">Show Answers</button>
+      <button class="btn btn-outline" onclick="resetSection('sec2')">Try Again</button>
+    </div>
+    <div class="section-result" id="sec2-result"></div>
+  </section>
+
+  <!-- SECTION 3: MIXED CHALLENGE -->
+  <section id="sec3" class="section">
+    <h2>Part 3: Mixed Challenge (Comparative or Superlative?)</h2>
+    <p class="section-desc">Read carefully! Decide if the sentence compares <strong>2 things</strong> (comparative) or <strong>3+ things / the whole group</strong> (superlative).</p>
+    <div id="sec3-questions"></div>
+    <div class="actions">
+      <button class="btn btn-primary" onclick="checkSection('sec3')">Check Answers</button>
+      <button class="btn btn-secondary" onclick="showAnswers('sec3')">Show Answers</button>
+      <button class="btn btn-outline" onclick="resetSection('sec3')">Try Again</button>
+    </div>
+    <div class="section-result" id="sec3-result"></div>
+  </section>
+
+  <!-- SECTION 4: BONUS (RESTAURANT & HOW QUESTIONS) -->
+  <section id="sec4" class="section">
+    <h2>Part 4: Bonus Review (Ordering Food &amp; Questions with How)</h2>
+    <p class="section-desc">Complete these useful expressions from Units 13 &amp; 14 (<em>would / will / How + adjective</em>).</p>
+    <div id="sec4-questions"></div>
+    <div class="actions">
+      <button class="btn btn-primary" onclick="checkSection('sec4')">Check Answers</button>
+      <button class="btn btn-secondary" onclick="showAnswers('sec4')">Show Answers</button>
+      <button class="btn btn-outline" onclick="resetSection('sec4')">Try Again</button>
+    </div>
+    <div class="section-result" id="sec4-result"></div>
+  </section>
+
+  <footer>
+    Private English Class Practice &middot; Works offline on phone or computer
+  </footer>
+</div>
+
+<script>
+  const DATA = {
+    sec1: [
+      { before: "Which city is", after: ", Bogotá or Cartagena?", cue: "(cold)", answers: ["colder"], hint: "Short 1-syllable adjective: add -er." },
+      { before: "Which country is", after: ", Colombia or Brazil?", cue: "(large)", answers: ["larger"], hint: "Ends in -e: just add -r." },
+      { before: "Which transport is", after: ", a bicycle or a bus in traffic?", cue: "(fast)", answers: ["faster"], hint: "Short 1-syllable adjective: add -er." },
+      { before: "Which neighborhood is", after: ", a quiet park or downtown?", cue: "(crowded)", answers: ["more crowded"], hint: "Long adjective (2 syllables): use 'more + adjective'." },
+      { before: "Which country is", after: ", Monaco or Vatican City?", cue: "(small)", answers: ["smaller"], hint: "Short 1-syllable adjective: add -er." },
+      { before: "Which waterfall is", after: ", Niagara Falls or Victoria Falls?", cue: "(high)", answers: ["higher"], hint: "Short 1-syllable adjective: add -er." },
+      { before: "The Atacama Desert is", after: "than the Amazon rainforest.", cue: "(dry)", answers: ["drier"], hint: "Ends in consonant + y: change -y to -ier." },
+      { before: "This restaurant is", after: "than the one we visited yesterday.", cue: "(good)", answers: ["better"], hint: "Irregular adjective! good → better." }
+    ],
+    sec2: [
+      { before: "In my opinion,", after: "food in Colombia is Bandeja Paisa.", cue: "(good)", answers: ["the best"], hint: "Irregular superlative: the best." },
+      { before: "Who is", after: "person in your family?", cue: "(tall)", answers: ["the tallest"], hint: "Short adjective: the + tall + -est." },
+      { before: "Traffic on Friday at 6:00 p.m. is", after: "moment of the week.", cue: "(bad)", answers: ["the worst"], hint: "Irregular superlative: bad → the worst." },
+      { before: "This is", after: "restaurant in the neighborhood.", cue: "(expensive)", answers: ["the most expensive"], hint: "Long adjective: the most + expensive." },
+      { before: "Russia is", after: "country in the world.", cue: "(large)", answers: ["the largest"], hint: "Ends in -e: the + large + -st." },
+      { before: "What is", after: "river in South America?", cue: "(long)", answers: ["the longest"], hint: "Short adjective: the + long + -est." },
+      { before: "Malta is", after: "country in Europe.", cue: "(crowded)", answers: ["the most crowded"], hint: "Long adjective: the most + crowded." },
+      { before: "Fairbanks is", after: "city in the United States.", cue: "(cold)", answers: ["the coldest"], hint: "Short adjective: the + cold + -est." }
+    ],
+    sec3: [
+      { before: "Living in Paris is", after: "than living in Bogotá.", cue: "(expensive)", answers: ["more expensive"], hint: "Notice the word 'than' (comparing 2 cities) → comparative." },
+      { before: "Australia is", after: "than Mexico.", cue: "(big)", answers: ["bigger"], hint: "CVC spelling rule: double the 'g' → bigger." },
+      { before: "Mount Everest is", after: "mountain in the world.", cue: "(high)", answers: ["the highest"], hint: "'in the world' means 3+ things → superlative (include 'the')." },
+      { before: "Today's weather is", after: "than yesterday's.", cue: "(bad)", answers: ["worse"], hint: "Irregular comparative of 'bad' → worse." },
+      { before: "That was", after: "movie I have ever seen!", cue: "(beautiful)", answers: ["the most beautiful"], hint: "'I have ever seen' = superlative → the most beautiful." }
+    ],
+    sec4: [
+      { before: "Server: What", after: "you like to order?", cue: "(modal verb)", answers: ["would"], hint: "Polite offer/question in a restaurant: 'What would you like...?'" },
+      { before: "Customer: Yes, please.", after: "have the spicy fish.", cue: "(I + will)", answers: ["i'll", "i will"], hint: "Use 'I'll' or 'I will' to make a decision/order." },
+      { before: "A:", after: "is Mount Everest?  B: It's 8,848 meters high.", cue: "(How + ...)", answers: ["how high"], hint: "The answer uses 'meters high' → ask 'How high'." },
+      { before: "A:", after: "is the Nile River?  B: It's 6,670 kilometers long.", cue: "(How + ...)", answers: ["how long"], hint: "The answer uses 'kilometers long' → ask 'How long'." },
+      { before: "A:", after: "is Osaka from Tokyo?  B: It's about 400 kilometers.", cue: "(How + ...)", answers: ["how far"], hint: "For distance between two places, ask 'How far'." }
+    ]
+  };
+
+  function normalize(str) {
+    return str.trim().toLowerCase().replace(/\s+/g, " ").replace(/’/g, "'");
+  }
+
+  function renderAll() {
+    Object.keys(DATA).forEach(secId => {
+      const container = document.getElementById(secId + "-questions");
+      container.innerHTML = "";
+      DATA[secId].forEach((q, idx) => {
+        const div = document.createElement("div");
+        div.className = "question-item";
+        div.innerHTML = `
+          <div class="q-line">
+            <span class="q-num">${idx + 1}</span>
+            <span>${q.before}</span>
+            <input type="text" class="blank-input" id="${secId}-q${idx}" autocomplete="off" spellcheck="false" placeholder="Type here..." />
+            <span>${q.after}</span>
+            <span class="cue">${q.cue}</span>
+          </div>
+          <div class="feedback" id="${secId}-fb${idx}"></div>
+        `;
+        container.appendChild(div);
+      });
+    });
+
+    // Allow pressing Enter inside inputs to check the active section
+    document.querySelectorAll(".blank-input").forEach(inp => {
+      inp.addEventListener("keydown", e => {
+        if (e.key === "Enter") {
+          const secId = inp.id.split("-")[0];
+          checkSection(secId);
+        }
+      });
+    });
+  }
+
+  function openTab(secId, btn) {
+    document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
+    document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+    document.getElementById(secId).classList.add("active");
+    btn.classList.add("active");
+  }
+
+  function checkSection(secId) {
+    const questions = DATA[secId];
+    let correctCount = 0;
+
+    questions.forEach((q, idx) => {
+      const input = document.getElementById(`${secId}-q${idx}`);
+      const fb = document.getElementById(`${secId}-fb${idx}`);
+      const val = normalize(input.value);
+
+      input.classList.remove("correct", "incorrect");
+      fb.classList.remove("ok", "err");
+
+      if (!val) {
+        input.classList.add("incorrect");
+        fb.classList.add("err");
+        fb.textContent = "✏️ Write an answer first. Hint: " + q.hint;
+        return;
+      }
+
+      if (q.answers.includes(val)) {
+        correctCount++;
+        input.classList.add("correct");
+        fb.classList.add("ok");
+        fb.textContent = "✓ Correct!";
+      } else {
+        input.classList.add("incorrect");
+        fb.classList.add("err");
+        // Targeted friendly feedback for common Spanish-speaker mistakes
+        if (val.includes("more ") && (val.endsWith("er") || val.includes("better") || val.includes("worse"))) {
+          fb.textContent = "✗ Careful! Don't mix 'more' with -er or irregular forms. " + q.hint;
+        } else if (secId === "sec2" && !val.startsWith("the ")) {
+          fb.textContent = "✗ Remember to include 'the' in superlatives! " + q.hint;
+        } else {
+          fb.textContent = "✗ Not quite. Hint: " + q.hint;
+        }
+      }
+    });
+
+    const res = document.getElementById(`${secId}-result`);
+    res.className = "section-result show " + (correctCount === questions.length ? "great" : "keep-going");
+    if (correctCount === questions.length) {
+      res.textContent = `🎉 Perfect! ${correctCount} / ${questions.length} correct. Great job!`;
+    } else {
+      res.textContent = `Score in this part: ${correctCount} / ${questions.length}. Check the hints and try again!`;
+    }
+
+    updateGlobalScore();
+  }
+
+  function showAnswers(secId) {
+    const questions = DATA[secId];
+    questions.forEach((q, idx) => {
+      const input = document.getElementById(`${secId}-q${idx}`);
+      const fb = document.getElementById(`${secId}-fb${idx}`);
+      const displayAns = q.answers[0] === "i'll" ? "I'll" : q.answers[0];
+      input.value = displayAns;
+      input.classList.remove("incorrect");
+      input.classList.add("correct");
+      fb.className = "feedback ok";
+      fb.textContent = "Answer shown: " + displayAns;
+    });
+    updateGlobalScore();
+  }
+
+  function resetSection(secId) {
+    DATA[secId].forEach((_, idx) => {
+      const input = document.getElementById(`${secId}-q${idx}`);
+      const fb = document.getElementById(`${secId}-fb${idx}`);
+      input.value = "";
+      input.classList.remove("correct", "incorrect");
+      fb.textContent = "";
+      fb.className = "feedback";
+    });
+    const res = document.getElementById(`${secId}-result`);
+    res.className = "section-result";
+    res.textContent = "";
+    updateGlobalScore();
+  }
+
+  function resetAll() {
+    Object.keys(DATA).forEach(resetSection);
+  }
+
+  function updateGlobalScore() {
+    let total = 0;
+    let correct = 0;
+    Object.keys(DATA).forEach(secId => {
+      DATA[secId].forEach((q, idx) => {
+        total++;
+        const input = document.getElementById(`${secId}-q${idx}`);
+        if (q.answers.includes(normalize(input.value)) && input.classList.contains("correct")) {
+          correct++;
+        }
+      });
+    });
+    document.getElementById("globalScore").textContent = `Total Score: ${correct} / ${total}`;
+    const pct = Math.round((correct / total) * 100);
+    document.getElementById("progressFill").style.width = pct + "%";
+  }
+
+  renderAll();
+</script>
+</body>
+</html>
